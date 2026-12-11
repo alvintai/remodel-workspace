@@ -1,6 +1,18 @@
 # Remodel Workspace
 
-This local development app helps homeowners manage remodel decisions, contracts, budgets, and evidence. It includes project setup, room-based checklist suggestions, decision and milestone history, budget revisions, costs, and settled payments and refunds.
+Remodel Workspace is a local-first app for homeowners who need to keep renovation decisions, contracts, costs, and supporting evidence in one place.
+
+**Project status:** Development preview. The app runs locally with a single-owner identity and SQLite. The current build is intended for synthetic or sample data.
+
+## What you can do today
+
+| Area | Available workflows |
+| --- | --- |
+| Decisions | Add a decision, record the outcome inline, mark it completed, or reopen it. |
+| Contracts | Review uploaded evidence, confirm a contract baseline, and track the effects of approved amendments. |
+| Budget and cash | Record commitments, estimates, payments, refunds, and expected deposit recoveries. |
+| Historical imports | Map spreadsheet rows, reconcile earlier costs, and review evidence from WhatsApp transcripts or design exports. |
+| Google snapshots | Capture versioned Docs, Sheets, and Slides data when OAuth is configured. Live authorization verification is pending. |
 
 ## Run locally
 
@@ -46,11 +58,14 @@ The adapter tests use synthetic Google API responses. Live Google authorization 
 - The household editor invitation decision is deferred.
 - In-app alerts suffice for the pilot. Email is outside the pilot scope.
 
-## Delivery
+## Roadmap
 
-- Manual workspace started. Remaining work includes deployed authentication and permission tests, planned cash, obligation and payment matching, dependencies, and richer decision and checklist workflows.
-- Agreement workflow implemented for the local app. Production identity, encrypted object storage, parser quality measurement, and operational hardening remain open.
-- Catch-up imports implemented for mapped spreadsheets, overlapping transcripts, design exports, and versioned Google snapshots. Live Google sign-in verification is deferred.
-- Pilot work adds fit, lead-time and dependency alerts, reporting, accessibility verification, and operational hardening.
+- Verify live, read-only Google authorization and repeat imports against sample files.
+- Add planned cash forecasting and evidence-backed alerts for dates, lead times, and fit checks.
+- Validate deployment with authenticated project access, private storage, and a backup and restore drill before any pilot with real project data.
 
-Tests cover the AT-06 arithmetic fixture using an already revised contract amount, stale edits, repeat settlement commands, project-scoped cost references, milestone verification without a payment, refunds, restart persistence, agreement import replay and versioning, frozen baseline confirmation, payment eligibility, and atomic amendment approval and supersession. The full release acceptance tests remain open.
+See [open issues](https://github.com/alvintai/remodel-workspace/issues) for current work. Use synthetic examples when reporting an issue. See [CONTRIBUTING.md](CONTRIBUTING.md) for what to include.
+
+## Verification
+
+Run `node --test` from the repository root. The suite uses synthetic fixtures and a temporary SQLite database. It covers budget arithmetic, contract and amendment lifecycle, retry safety, project-scoped references, spreadsheet reconciliation, WhatsApp overlap, and simulated Google API responses.
