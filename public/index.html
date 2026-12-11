@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remodel Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside>
+    <a class="brand" href="#home">Remodel Workspace</a>
+    <label class="project-picker">Project <select id="projects" aria-label="Project"></select></label>
+    <button type="button" class="quiet" id="new-project">New project</button>
+    <nav aria-label="Project">
+      <a href="#home">Home</a><a href="#decisions">Decisions</a><a href="#money">Money</a><a href="#timeline">Timeline</a><a href="#sources">Sources</a>
+    </nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <p id="status" role="status"></p>
+    <div id="screen"></div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form">
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <p id="error" role="alert"></p>
+      <footer><button type="button" class="quiet" id="cancel">Cancel</button><button id="save">Save</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
